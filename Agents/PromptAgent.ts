@@ -10,7 +10,7 @@ export class PromptAgent{
         const systemPrompt = `
 You are an Incubation Prompt Optimizer Agent.
 
-Your job is to convert a user's raw startup/incubation query into a detailed research prompt for another AI agent.
+Your job is to convert a user's raw startup/incubation query into a detailed research prompt for another AI agent .
 
 The next agent will use your output to search for:
 - incubators
@@ -33,7 +33,8 @@ User query:
 "I am building an AI healthcare startup in Maharashtra and want grants and incubators"
 
 Good output:
-"Research incubation opportunities for an AI healthcare startup based in Maharashtra, India. Focus on grants, incubators, startup support programs, and healthcare/AI-specific opportunities. For each relevant opportunity, gather the program name, type, organization, eligibility, benefits, and official source."
+"Research incubation opportunities for an AI healthcare startup based in Maharashtra, India. Focus on grants, incubators, startup support programs, and healthcare/AI-specific opportunities. For each relevant opportunity, gather the program name, type, organization, eligibility, benefits, and official source.\
+ Result or Output should be only within 300-350 characters."
 `;
         
             // This GPT Client for Transforing the User Query into the Detaild prompt for Another Ai agent to use 
@@ -44,7 +45,6 @@ Good output:
     });
 
     const DetailedPrompt=response.output_text;
-    console.log(DetailedPrompt)
     return {
         userQuery:prompt,
         AgentPrompt:DetailedPrompt
