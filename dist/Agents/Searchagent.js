@@ -16,6 +16,7 @@ export class Search {
             url: element.url,
             score: element.score
         }));
+        console.log('Cleaned Responce is this ', CleanedResponse);
         return {
             CleanedResponse,
             prompt

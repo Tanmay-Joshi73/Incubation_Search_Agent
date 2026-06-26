@@ -1,7 +1,7 @@
 import { TavilyClient } from "tavily";
 import { Tavilyclient } from "../Services/tavily.js";
 
-type SearchResult={
+export type SearchResult={
     title:string,
     url:string,
     content:string,
@@ -13,7 +13,7 @@ type SearchResultOutput={
 }
 
 export class Search{
-    async search(prompt:string){
+    async search(prompt:string):Promise<any>{
         if(prompt.length===0){
             return {error:"Prompt is not provided"}
         }
@@ -31,7 +31,7 @@ export class Search{
        url:element.url,
        score:element.score
    }))
-
+   console.log('Cleaned Responce is this ',CleanedResponse)
       return{
         CleanedResponse,
         prompt
