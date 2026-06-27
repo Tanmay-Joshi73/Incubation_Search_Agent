@@ -1,11 +1,11 @@
 import  { Readability } from'@mozilla/readability'
+import { convert } from "html-to-text";
 import { JSDOM } from "jsdom";
 import axios from 'axios';
 import { resolveObjectURL } from 'buffer';
 type ScrappeResult={
     title:string,
     content:string,
-    textContent:string,
     length:number,
     excerpt:string,
     byline:string,
@@ -49,16 +49,23 @@ export class Scrapper{
     // Use Readability to extract article content
     const reader = new Readability(document);
     const article = reader.parse();
-   
+    const text = convert(article?.content ?? "", {
+    wordwrap: false,
+    selectors: [
+        {
+            selector: "img",
+            format: "skip"
+        }
+    ]
+});
+
     if (!article) {
       throw new Error("Failed to scrape");
     }
-
-
+   
 return {
       title: article.title || "",
-      content: article.content || "",
-      textContent: article.textContent || "",
+      content: text || "",
       length: article.length || 0,
       excerpt: article.excerpt || "",
       byline: article.byline || "",

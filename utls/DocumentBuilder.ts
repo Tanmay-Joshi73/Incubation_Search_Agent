@@ -1,8 +1,18 @@
 import { SearchResult } from "../Agents/Searchagent.js"
 import { Scrapper } from "./Scrapper.js";
+export type DocumentOutput={
+    title:string,
+    content:string,
+    length:number,
+    excerpt:string,
+    byline:string,
+    siteName:string,
+    lang:string
+}
 export class DocumentBuilder{
     private scrapper=new Scrapper()
-    async createDocument(searchResult:SearchResult[]){
+
+    async createDocument(searchResult:SearchResult[]):Promise<DocumentOutput[]>{
       
     const documents= [];
 

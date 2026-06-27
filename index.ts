@@ -4,11 +4,13 @@ configDotenv()
 import { PromptAgent } from "./Agents/PromptAgent.js";
 import { Search } from "./Agents/Searchagent.js";
 import { DocumentBuilder } from "./utls/DocumentBuilder.js";
+import { AnalyzeAgent } from "./Agents/AnalyzeAgent.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 const promptAgent = new PromptAgent();
 const searchAgent=new Search()
 const document=new DocumentBuilder()
+const analyze=new AnalyzeAgent()
 app.use(express.json());
 
 
@@ -20,7 +22,7 @@ try{
   const {AgentPrompt}={...DetailedPrompt}
   const searchResult=await searchAgent.search(AgentPrompt) 
   const Documents=await document.createDocument(searchResult.CleanedResponse)
-  // console.log(Documents)
+  const Prediction=await analyze.analye(Documents);
   res.send(Documents)
   
 }
